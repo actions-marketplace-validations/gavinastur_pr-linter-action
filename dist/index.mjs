@@ -1,13 +1,13 @@
 import { createRequire } from "node:module";
-import * as os$1 from "os";
-import os, { EOL } from "os";
+import * as os from "os";
+import os$1, { EOL } from "os";
 import * as fs from "fs";
 import { constants, existsSync, promises, readFileSync } from "fs";
 import "path";
 import * as events from "events";
-import util from "node:util";
-import "child_process";
 import "timers";
+import "child_process";
+import util from "node:util";
 import { spawnSync } from "node:child_process";
 // \0rolldown/runtime.js
 var __create = Object.create;
@@ -17,22 +17,24 @@ var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
-var __exportAll = (all, no_symbols) => {
-	let target = {};
+var __exportAll = (all, flags) => {
+	let target = Object.setPrototypeOf({}, null);
 	for (var name in all) __defProp(target, name, {
 		get: all[name],
 		enumerable: true
 	});
-	if (!no_symbols) __defProp(target, Symbol.toStringTag, { value: "Module" });
-	return target;
+	if (!(flags & 1)) __defProp(target, Symbol.toStringTag, { value: "Module" });
+	return flags & 2 ? target : Object.preventExtensions(target);
 };
 var __copyProps = (to, from, except, desc) => {
-	if (from && typeof from === "object" || typeof from === "function") for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-		key = keys[i];
-		if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
-			get: ((k) => from[k]).bind(null, key),
-			enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
-		});
+	if (from && typeof from === "object" || typeof from === "function") {
+		for (let key of __getOwnPropNames(from)) if (!__hasOwnProp.call(to, key) && key !== except) {
+			desc = __getOwnPropDesc(from, key);
+			__defProp(to, key, {
+				get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+				enumerable: !desc || desc.enumerable
+			});
+		}
 	}
 	return to;
 };
@@ -104,7 +106,7 @@ function toCommandProperties(annotationProperties) {
 */
 function issueCommand(command, properties, message) {
 	const cmd = new Command(command, properties, message);
-	process.stdout.write(cmd.toString() + os$1.EOL);
+	process.stdout.write(cmd.toString() + os.EOL);
 }
 const CMD_STRING = "::";
 var Command = class {
@@ -1893,7 +1895,7 @@ var require_dispatcher_base = /* @__PURE__ */ __commonJSMin(((exports, module) =
 		get webSocketOptions() {
 			return {
 				maxFragments: this[kWebSocketOptions].maxFragments ?? 131072,
-				maxPayloadSize: this[kWebSocketOptions].maxPayloadSize ?? 134217728
+				maxPayloadSize: this[kWebSocketOptions].maxPayloadSize ?? 0x8000000
 			};
 		}
 		get eventSourceOptions() {
@@ -6193,7 +6195,7 @@ var require_client_h2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		});
 		return {
 			version: "h2",
-			defaultPipelining: Infinity,
+			defaultPipelining: 1e400,
 			write(...args) {
 				return writeH2(client, ...args);
 			},
@@ -9582,7 +9584,7 @@ var require_pending_interceptors_formatter = /* @__PURE__ */ __commonJSMin(((exp
 				"Status code": statusCode,
 				Persistent: persist ? PERSISTENT : NOT_PERSISTENT,
 				Invocations: timesInvoked,
-				Remaining: persist ? Infinity : times - timesInvoked
+				Remaining: persist ? 1e400 : times - timesInvoked
 			}));
 			this.logger.table(withPrettyHeaders);
 			return this.transform.read().toString();
@@ -10032,7 +10034,7 @@ var require_dns = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			pick: interceptorOpts?.pick ?? null,
 			dualStack,
 			affinity,
-			maxItems: interceptorOpts?.maxItems ?? Infinity
+			maxItems: interceptorOpts?.maxItems ?? 1e400
 		});
 		return (dispatch) => {
 			return function dnsInterceptor(origDispatchOpts, handler) {
@@ -13113,7 +13115,7 @@ var require_cache = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			}
 			return true;
 		}
-		#internalMatchAll(request, options, maxResponses = Infinity) {
+		#internalMatchAll(request, options, maxResponses = 1e400) {
 			let r = null;
 			if (request !== void 0) {
 				if (request instanceof Request) {
@@ -16184,7 +16186,7 @@ var MediaTypes;
 HttpCodes.MovedPermanently, HttpCodes.ResourceMoved, HttpCodes.SeeOther, HttpCodes.TemporaryRedirect, HttpCodes.PermanentRedirect;
 HttpCodes.BadGateway, HttpCodes.ServiceUnavailable, HttpCodes.GatewayTimeout;
 // node_modules/@actions/core/lib/summary.js
-var __awaiter$7 = function(thisArg, _arguments, P, generator) {
+var __awaiter$7 = (0, function(thisArg, _arguments, P, generator) {
 	function adopt(value) {
 		return value instanceof P ? value : new P(function(resolve) {
 			resolve(value);
@@ -16210,7 +16212,7 @@ var __awaiter$7 = function(thisArg, _arguments, P, generator) {
 		}
 		step((generator = generator.apply(thisArg, _arguments || [])).next());
 	});
-};
+});
 const { access, appendFile, writeFile } = promises;
 const SUMMARY_ENV_VAR = "GITHUB_STEP_SUMMARY";
 var Summary = class {
@@ -16471,8 +16473,8 @@ fs.constants.O_RDONLY;
 process.platform;
 events.EventEmitter;
 events.EventEmitter;
-os.platform();
-os.arch();
+os$1.platform();
+os$1.arch();
 /**
 * The code to exit an action
 */
@@ -16588,8 +16590,7 @@ var require_proxy = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}
 	function checkBypass(reqUrl) {
 		if (!reqUrl.hostname) return false;
-		const reqHost = reqUrl.hostname;
-		if (isLoopbackAddress(reqHost)) return true;
+		if (isLoopbackAddress(reqUrl.hostname)) return true;
 		const noProxy = process.env["no_proxy"] || process.env["NO_PROXY"] || "";
 		if (!noProxy) return false;
 		let reqPort;
@@ -17210,7 +17211,7 @@ var import_lib = /* @__PURE__ */ __toESM((/* @__PURE__ */ __commonJSMin(((export
 	exports.HttpClient = HttpClient;
 	const lowercaseKeys = (obj) => Object.keys(obj).reduce((c, k) => (c[k.toLowerCase()] = obj[k], c), {});
 })))(), 1);
-var __awaiter = function(thisArg, _arguments, P, generator) {
+var __awaiter = (0, function(thisArg, _arguments, P, generator) {
 	function adopt(value) {
 		return value instanceof P ? value : new P(function(resolve) {
 			resolve(value);
@@ -17236,7 +17237,7 @@ var __awaiter = function(thisArg, _arguments, P, generator) {
 		}
 		step((generator = generator.apply(thisArg, _arguments || [])).next());
 	});
-};
+});
 function getProxyAgent(destinationUrl) {
 	return new import_lib.HttpClient().getAgent(destinationUrl);
 }
@@ -19686,7 +19687,7 @@ var require_constants = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		MAX_SAFE_COMPONENT_LENGTH: 16,
 		MAX_SAFE_BUILD_LENGTH: 250,
 		MAX_SAFE_INTEGER: Number.MAX_SAFE_INTEGER || 
-		/* istanbul ignore next */ 9007199254740991,
+		/* istanbul ignore next */ 0x1fffffffffffff,
 		RELEASE_TYPES: [
 			"major",
 			"premajor",
@@ -20988,8 +20989,8 @@ const isSemver = (c) => {
 };
 const test = (r) => r.test.bind(r);
 const wildcards = [
-	test(/^((Merge pull request)|(Merge (.*?) into (.*?)|(Merge branch (.*?)))(?:\r?\n)*$)/m),
-	test(/^(Merge tag (.*?))(?:\r?\n)*$/m),
+	test(/^((Merge pull request)|(Merge (.*?) into (.*?)|(Merge branch (.*?)))(?:\r?\n|$))/),
+	test(/^(Merge tag (.*?))(?:\r?\n|$)/),
 	test(/^(R|r)evert (.*)/),
 	test(/^(R|r)eapply (.*)/),
 	test(/^(amend|fixup|squash)!/),
@@ -21509,6 +21510,75 @@ function url(...parts) {
 		return acc ? `${acc}/${segment}` : segment;
 	}, "");
 }
+// node_modules/@conventional-changelog/template/dist/references.js
+/**
+* Markdown segments to keep as is: replacing references inside them
+* would break already formatted links, code samples and urls.
+*/
+const protectedSegments = [
+	/\[(?:[^[\]]|\[[^[\]]*])*]\((?:[^()\n]|\([^()\n]*\))*\)/,
+	/\[(?:[^[\]]|\[[^[\]]*])*]\[[^[\]]*]/,
+	/^[ \t]*(?=(?<fence>`{3,}|~{3,}))\k<fence>(?:(?<=`)[^`\n]*|(?<=~)[^\n]*)$[\s\S]*?(?:^[ \t]*\k<fence>[ \t]*\r?$|(?![\s\S]))/,
+	/(?<!`)(?=(?<code>`{1,16}(?!`)))\k<code>[^\n]*?(?<!`)\k<code>(?!`)/,
+	/https?:\/\/(?:[^\s()]|\([^\s()]*\))+/
+];
+const userMention = /\B@(?<user>[a-z0-9](?:-?[a-z0-9/]){0,38})/;
+const defaultIssuePattern = /[a-z0-9]+/;
+/**
+* Escapes a string to use it as a part of a regex.
+* @param string
+* @returns Escaped string.
+*/
+function escapeRegExp(string) {
+	return string.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+/**
+* Builds a regex which matches issue and user references
+* outside of the protected Markdown segments.
+* @param issuePrefixes
+* @param issuePattern
+* @returns Regex with `prefix`, `issue` and `user` groups.
+*/
+function referencesRegex(issuePrefixes = [], issuePattern = defaultIssuePattern) {
+	const prefixes = issuePrefixes.map((prefix) => typeof prefix === "string" ? escapeRegExp(prefix) : prefix.source).join("|");
+	const patterns = [
+		...protectedSegments.map((segment) => segment.source),
+		prefixes && `(?<prefix>${prefixes})(?<issue>${issuePattern.source})`,
+		userMention.source
+	];
+	return new RegExp(patterns.filter(Boolean).join("|"), "gm");
+}
+/**
+* Creates a text formatter for the given options.
+*
+* Regexes from the options are inlined into a single multiline regex,
+* so their flags are ignored, `^` and `$` match line boundaries,
+* and they should not contain capturing groups, backreferences or named groups.
+* @param options - Formatter options.
+* @returns Formatter which replaces issue and user references in a text with links.
+*/
+function createReferencesFormatter(options) {
+	const regex = referencesRegex(options.issuePrefixes, options.issuePattern);
+	return (text, context, references) => text.replace(regex, (match, ...args) => {
+		const { prefix, issue, user } = args.at(-1);
+		if (issue) {
+			const issueUrl = options.formatIssueUrl(context, {
+				prefix,
+				issue
+			});
+			if (!issueUrl) return match;
+			references?.push(match);
+			return link(match, issueUrl);
+		}
+		if (user) {
+			if (user.includes("/")) return match;
+			const userUrl = options.formatUserUrl(context, user);
+			if (!userUrl) return match;
+			return link(match, userUrl);
+		}
+		return match;
+	});
+}
 // node_modules/@conventional-changelog/template/dist/templates.js
 /**
 * Builds a repository URL from template context fields.
@@ -21538,7 +21608,28 @@ function referenceRepositoryUrl(context, reference) {
 function compareUrl(context) {
 	const previousTag = encodeURIComponent(context.previousTag || "");
 	const currentTag = encodeURIComponent(context.currentTag || "");
-	return url(repositoryUrl(context), "compare", `${previousTag}...${currentTag}`);
+	return url(repositoryUrl(context), context.compare || "compare", `${previousTag}...${currentTag}`);
+}
+const BREAKING_CHANGE_KEYWORDS = ["BREAKING CHANGE", "BREAKING-CHANGE"];
+const BREAKING_CHANGES_TITLE = "BREAKING CHANGES";
+/**
+* Renders a note group title.
+* Breaking change keywords are merged into a single title,
+* every other keyword is uppercased to group its spellings together.
+* @param title - Note title as it was written in a commit.
+* @returns Note group title.
+*/
+function noteTitle(title) {
+	const upperCaseTitle = title.toUpperCase();
+	return BREAKING_CHANGE_KEYWORDS.includes(upperCaseTitle) ? BREAKING_CHANGES_TITLE : upperCaseTitle;
+}
+/**
+* Checks if a note is a breaking change note.
+* @param note - Commit note.
+* @returns Is it a breaking change note.
+*/
+function isBreakingNote(note) {
+	return noteTitle(note.title) === BREAKING_CHANGES_TITLE;
 }
 /**
 * Renders a commit reference label.
@@ -21547,6 +21638,26 @@ function compareUrl(context) {
 */
 function reference(reference) {
 	return strings(reference.owner && `${reference.owner}/`, reference.repository, reference.issue && `${reference.prefix || "#"}${reference.issue}`);
+}
+// node_modules/@conventional-changelog/template/dist/legacy.js
+/**
+* Creates writer options which make legacy handlebars-based writers
+* (`conventional-changelog-writer@8` and older) fail loudly instead of
+* silently rendering an empty changelog when a mixed-versions install
+* resolves a modern preset against them.
+* Legacy writers compile the `mainTemplate` option with handlebars,
+* where rendering the planted template triggers the `helperMissing` hook,
+* which throws an error with the message from the template.
+* Modern writers have no `mainTemplate` option and ignore the value,
+* and a string survives the option merges of downstream tooling,
+* so the guard reaches legacy writers even through cloned options.
+* The message must not contain `]` characters to stay a valid
+* handlebars segment literal.
+* @param preset - Preset package name to mention in the error message.
+* @returns Writer options to spread into preset writer options.
+*/
+function createLegacyWriterGuard(preset) {
+	return { mainTemplate: `{{[${preset} requires conventional-changelog-writer@9 or newer (conventional-changelog@8 or newer). Your changelog tooling loaded an older writer which cannot render this preset. Update the tooling or use an older major version of the preset.] true}}` };
 }
 // node_modules/conventional-changelog-angular/src/templates.js
 function headerPartial$1(context) {
@@ -21683,15 +21794,46 @@ const defaultParser = (message, options) => {
 	result.type = result.type ?? null;
 	return result;
 };
+const hasNonAscii = /\P{ASCII}/u;
+const asciiTypeCapture = "^(\\w*)";
+const unicodeTypeCapture = "^([\\p{L}\\p{M}\\p{N}_]*)";
+function widenTypeCapture(pattern) {
+	if (!(pattern instanceof RegExp) || /[uv]/.test(pattern.flags) || !pattern.source.startsWith(asciiTypeCapture)) return pattern;
+	try {
+		return new RegExp(unicodeTypeCapture + pattern.source.slice(6), pattern.flags + "u");
+	} catch {
+		return pattern;
+	}
+}
+function widenHeaderPatterns(opts) {
+	const widened = { ...opts };
+	let changed = false;
+	for (const key of ["headerPattern", "breakingHeaderPattern"]) {
+		const pattern = widenTypeCapture(opts[key]);
+		if (pattern !== opts[key]) {
+			widened[key] = pattern;
+			changed = true;
+		}
+	}
+	return changed ? widened : null;
+}
 async function parse(message, parser = defaultParser, parserOpts) {
 	const preset = await createPreset$1();
 	const defaultOpts = preset.parser || preset.parserOpts;
 	const userOpts = parserOpts?.parser || parserOpts || {};
-	const parsed = parser(message, {
+	const opts = {
 		...defaultOpts,
 		fieldPattern: null,
 		...userOpts
-	});
+	};
+	let parsed = parser(message, opts);
+	if (parser === defaultParser && parsed.type == null && hasNonAscii.test(parsed.header ?? "")) {
+		const widened = widenHeaderPatterns(opts);
+		if (widened) {
+			const retried = parser(message, widened);
+			if (retried.type != null) parsed = retried;
+		}
+	}
 	parsed.raw = message;
 	return parsed;
 }
@@ -21704,7 +21846,7 @@ const breakingChangeExclamationMark = (parsed, when = "always") => {
 	const header = parsed.header;
 	const footer = parsed.footer;
 	if (!header && !footer) return [true];
-	const hasExclamationMark = !!header && /^(\w*)(?:\((.*)\))?!: (.*)$/.test(header);
+	const hasExclamationMark = !!header && /^([\p{L}\p{M}\p{N}_]*)(?:\((.*)\))?!: (.*)$/u.test(header);
 	const hasBreakingChange = !!footer && /^BREAKING[ -]CHANGE:/m.test(footer);
 	const negated = when === "never";
 	const check = hasExclamationMark === hasBreakingChange;
@@ -21716,16 +21858,81 @@ const breakingChangeExclamationMark = (parsed, when = "always") => {
 		"to identify a breaking change"
 	])];
 };
-// node_modules/es-toolkit/dist/compat/util/toString.mjs
-function toString(value) {
-	if (value == null) return "";
+// node_modules/es-toolkit/dist/compat/predicate/isSymbol.mjs
+/**
+* Check whether a value is a symbol.
+*
+* This function can also serve as a type predicate in TypeScript, narrowing the type of the argument to `symbol`.
+*
+* @param value The value to check.
+* @returns Returns `true` if `value` is a symbol, else `false`.
+* @example
+* isSymbol(Symbol.iterator);
+* // => true
+*
+* isSymbol('abc');
+* // => false
+*/
+function isSymbol(value) {
+	return typeof value === "symbol" || value instanceof Symbol;
+}
+// node_modules/es-toolkit/dist/compat/_internal/baseToString.mjs
+/**
+* Converts `value` to a string like Lodash's `baseToString`.
+*
+* Unlike `toString`, `null` and `undefined` are not special-cased, so `null` becomes `'null'`.
+*
+* @param value - The value to convert.
+* @returns The converted string.
+*/
+function baseToString(value) {
 	if (typeof value === "string") return value;
-	if (Array.isArray(value)) return value.map(toString).join(",");
-	const result = String(value);
+	if (Array.isArray(value)) {
+		let result = "";
+		for (let i = 0; i < value.length; i++) {
+			if (i > 0) result += ",";
+			result += baseToString(value[i]);
+		}
+		return result;
+	}
+	if (isSymbol(value)) return value.toString();
+	const result = value + "";
 	if (result === "0" && Object.is(Number(value), -0)) return "-0";
 	return result;
 }
+// node_modules/es-toolkit/dist/compat/util/toString.mjs
+/**
+* Converts `value` to a string.
+*
+* An empty string is returned for `null` and `undefined` values.
+* The sign of `-0` is preserved.
+*
+* @param value - The value to convert.
+* @returns Returns the converted string.
+*
+* @example
+* toString(null) // returns ''
+* toString(undefined) // returns ''
+* toString(-0) // returns '-0'
+* toString([1, 2, -0]) // returns '1,2,-0'
+* toString([Symbol('a'), Symbol('b')]) // returns 'Symbol(a),Symbol(b)'
+*/
+function toString(value) {
+	if (value == null) return "";
+	return baseToString(value);
+}
 // node_modules/es-toolkit/dist/string/capitalize.mjs
+/**
+* Converts the first character of string to upper case and the remaining to lower case.
+*
+* @template T - Literal type of the string.
+* @param str - The string to be converted to uppercase.
+* @returns The capitalized string.
+*
+* @example
+* const result = capitalize('fred') // returns 'Fred'
+* const result2 = capitalize('FRED') // returns 'Fred'
+*/
 function capitalize(str) {
 	return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
 }
@@ -21761,31 +21968,220 @@ const deburrMap = /* @__PURE__ */ new Map([
 	["ŧ", "t"],
 	["ſ", "s"]
 ]);
+/**
+* Converts a string by replacing special characters and diacritical marks with their ASCII equivalents.
+* For example, "Crème brûlée" becomes "Creme brulee".
+*
+* Only Latin letters are converted. Letters of other scripts, such as Hangul, Cyrillic, or Greek,
+* are kept as they are, even if they carry diacritical marks.
+*
+* @param str - The input string to be deburred.
+* @returns The deburred string with special characters replaced by their ASCII equivalents.
+*
+* @example
+* // Basic usage:
+* deburr('Æthelred') // returns 'Aethelred'
+*
+* @example
+* // Handling diacritical marks:
+* deburr('München') // returns 'Munchen'
+*
+* @example
+* // Special characters:
+* deburr('Crème brûlée') // returns 'Creme brulee'
+*
+* @example
+* // Letters of other scripts are kept as they are:
+* deburr('한국어') // returns '한국어'
+* deburr('йогурт') // returns 'йогурт'
+*/
 function deburr$1(str) {
-	str = str.normalize("NFD");
 	let result = "";
-	for (let i = 0; i < str.length; i++) {
-		const char = str[i];
-		if (char >= "̀" && char <= "ͯ" || char >= "︠" && char <= "︣") continue;
-		result += deburrMap.get(char) ?? char;
+	for (let index = 0; index < str.length; index++) result += deburrChar(str[index]);
+	return result;
+}
+function deburrChar(char) {
+	const code = char.charCodeAt(0);
+	if (code < 128) return char;
+	if (isCombiningMark(code)) return "";
+	const deburred = deburrMap.get(char);
+	if (deburred != null) return deburred;
+	if (!isLatinLetter(code)) return char;
+	const decomposed = char.normalize("NFD");
+	let result = "";
+	for (let index = 0; index < decomposed.length; index++) if (!isCombiningMark(decomposed.charCodeAt(index))) {
+		var _deburrMap$get;
+		result += (_deburrMap$get = deburrMap.get(decomposed[index])) !== null && _deburrMap$get !== void 0 ? _deburrMap$get : decomposed[index];
 	}
 	return result;
 }
+function isLatinLetter(code) {
+	return code >= 192 && code <= 563 || code >= 7680 && code <= 7929 || code === 8490 || code === 8491;
+}
+function isCombiningMark(code) {
+	return code >= 768 && code <= 879 || code >= 8400 && code <= 8447 || code >= 65056 && code <= 65071;
+}
 // node_modules/es-toolkit/dist/compat/string/deburr.mjs
+/**
+* Basic Latin equivalents of the Latin-1 Supplement and Latin Extended-A letters (U+00C0 to U+017F),
+* indexed by `charCode - 0xc0`. The `×` (U+00D7) and `÷` (U+00F7) operators are mapped to themselves.
+*/
+const deburredLetters = [];
+for (let code = 192; code <= 383; code++) deburredLetters.push(deburr$1(String.fromCharCode(code)));
+/**
+* Converts a string by replacing special characters and diacritical marks with their ASCII equivalents.
+* For example, "Crème brûlée" becomes "Creme brulee".
+*
+* Like Lodash, only Latin-1 Supplement and Latin Extended-A letters are converted and combining
+* diacritical marks are removed. Other characters, such as Hangul, Cyrillic, or Greek letters, are kept as they are.
+*
+* @param str - The input string to be deburred.
+* @returns The deburred string with special characters replaced by their ASCII equivalents.
+*
+* @example
+* // Basic usage:
+* deburr('Æthelred') // returns 'Aethelred'
+*
+* @example
+* // Handling diacritical marks:
+* deburr('München') // returns 'Munchen'
+*
+* @example
+* // Special characters:
+* deburr('Crème brûlée') // returns 'Creme brulee'
+*
+* @example
+* // Letters outside the Latin-1 Supplement and Latin Extended-A blocks are kept:
+* deburr('한국어') // returns '한국어'
+* deburr('йогурт') // returns 'йогурт'
+*/
 function deburr(str) {
-	return deburr$1(toString(str));
+	str = toString(str);
+	let index = 0;
+	while (index < str.length && str.charCodeAt(index) < 192) index++;
+	if (index === str.length) return str;
+	let result = str.slice(0, index);
+	for (; index < str.length; index++) {
+		const code = str.charCodeAt(index);
+		if (code >= 192 && code <= 383) {
+			result += deburredLetters[code - 192];
+			continue;
+		}
+		if (code >= 768 && code <= 879 || code >= 8400 && code <= 8447 || code >= 65056 && code <= 65071) continue;
+		result += str[index];
+	}
+	return result;
 }
-// node_modules/es-toolkit/dist/string/words.mjs
-const CASE_SPLIT_PATTERN = /\p{Lu}?\p{Ll}+|[0-9]+|\p{Lu}+(?!\p{Ll})|\p{Emoji_Presentation}|\p{Extended_Pictographic}|\p{L}+/gu;
-function words(str) {
-	return Array.from(str.match(CASE_SPLIT_PATTERN) ?? []);
+// node_modules/es-toolkit/dist/compat/_internal/words.mjs
+/**
+* Splits strings into words for `words` and the case functions in `es-toolkit/compat`.
+*
+* The patterns are lodash's own. They only use ES5 regular expression features, so they also
+* work on engines without Unicode property escapes (`\p{...}`), such as Node.js 6.
+*
+* @link https://github.com/lodash/lodash/blob/4.17.21-es/_unicodeWords.js
+* @link https://github.com/lodash/lodash/blob/4.17.21-es/_asciiWords.js
+* @link https://github.com/lodash/lodash/blob/4.17.21-es/_hasUnicodeWord.js
+*/
+/** Used to compose unicode character classes. */
+const rsAstralRange = "\\ud800-\\udfff";
+const rsComboRange = "\\u0300-\\u036f\\ufe20-\\ufe2f\\u20d0-\\u20ff";
+const rsDingbatRange = "\\u2700-\\u27bf";
+const rsLowerRange = "a-z\\xdf-\\xf6\\xf8-\\xff";
+const rsUpperRange = "A-Z\\xc0-\\xd6\\xd8-\\xde";
+const rsVarRange = "\\ufe0e\\ufe0f";
+const rsBreakRange = "\\xac\\xb1\\xd7\\xf7\\x00-\\x2f\\x3a-\\x40\\x5b-\\x60\\x7b-\\xbf\\u2000-\\u206f \\t\\x0b\\f\\xa0\\ufeff\\n\\r\\u2028\\u2029\\u1680\\u180e\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a\\u202f\\u205f\\u3000";
+/** Used to compose unicode capture groups. */
+const rsApos = "['’]";
+const rsBreak = `[${rsBreakRange}]`;
+const rsCombo = `[${rsComboRange}]`;
+const rsDigits = "\\d+";
+const rsDingbat = `[${rsDingbatRange}]`;
+const rsLower = `[${rsLowerRange}]`;
+const rsMisc = `[^${rsAstralRange}${rsBreakRange}${rsDigits}${rsDingbatRange}${rsLowerRange}${rsUpperRange}]`;
+const rsModifier = `(?:${rsCombo}|\\ud83c[\\udffb-\\udfff])`;
+const rsNonAstral = `[^${rsAstralRange}]`;
+const rsRegional = "(?:\\ud83c[\\udde6-\\uddff]){2}";
+const rsSurrPair = "[\\ud800-\\udbff][\\udc00-\\udfff]";
+const rsUpper = `[${rsUpperRange}]`;
+const rsZWJ = "\\u200d";
+/** Used to compose unicode regexes. */
+const rsMiscLower = `(?:${rsLower}|${rsMisc})`;
+const rsMiscUpper = `(?:${rsUpper}|${rsMisc})`;
+const rsOptContrLower = `(?:${rsApos}(?:d|ll|m|re|s|t|ve))?`;
+const rsOptContrUpper = `(?:${rsApos}(?:D|LL|M|RE|S|T|VE))?`;
+const reOptMod = `${rsModifier}?`;
+const rsOptVar = `[${rsVarRange}]?`;
+const rsOptJoin = `(?:${rsZWJ}(?:${[
+	rsNonAstral,
+	rsRegional,
+	rsSurrPair
+].join("|")})${rsOptVar}${reOptMod})*`;
+const rsOrdLower = "\\d*(?:1st|2nd|3rd|(?![123])\\dth)(?=\\b|[A-Z_])";
+const rsOrdUpper = "\\d*(?:1ST|2ND|3RD|(?![123])\\dTH)(?=\\b|[a-z_])";
+const rsSeq = rsOptVar + reOptMod + rsOptJoin;
+const rsEmoji = `(?:${[
+	rsDingbat,
+	rsRegional,
+	rsSurrPair
+].join("|")})${rsSeq}`;
+/** Used to detect strings that need a more robust regexp to match words. */
+const reHasUnicodeWord = /[a-z][A-Z]|[A-Z]{2}[a-z]|[0-9][a-zA-Z]|[a-zA-Z][0-9]|[^a-zA-Z0-9 ]/;
+/** Used to match words composed of alphanumeric characters. */
+const reAsciiWord = /[^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f]+/g;
+let reUnicodeWord;
+/** Used to match complex or compound words. */
+function getUnicodeWordPattern() {
+	if (reUnicodeWord == null) reUnicodeWord = RegExp([
+		`${rsUpper}?${rsLower}+${rsOptContrLower}(?=${[
+			rsBreak,
+			rsUpper,
+			"$"
+		].join("|")})`,
+		`${rsMiscUpper}+${rsOptContrUpper}(?=${[
+			rsBreak,
+			rsUpper + rsMiscLower,
+			"$"
+		].join("|")})`,
+		`${rsUpper}?${rsMiscLower}+${rsOptContrLower}`,
+		`${rsUpper}+${rsOptContrUpper}`,
+		rsOrdUpper,
+		rsOrdLower,
+		rsDigits,
+		rsEmoji
+	].join("|"), "g");
+	return reUnicodeWord;
 }
-// node_modules/es-toolkit/dist/string/camelCase.mjs
-function camelCase$1(str) {
-	const words$1 = words(str);
-	if (words$1.length === 0) return "";
-	const [first, ...rest] = words$1;
-	return `${first.toLowerCase()}${rest.map((word) => capitalize(word)).join("")}`;
+/**
+* Splits `string` into words with lodash's own word patterns, so that `words` and the case
+* functions match lodash exactly on every engine.
+*
+* @param string - The string to split.
+* @returns The words of `string`.
+*/
+function lodashWords(string) {
+	const pattern = reHasUnicodeWord.test(string) ? getUnicodeWordPattern() : reAsciiWord;
+	const matched = string.match(pattern);
+	return matched == null ? [] : Array.from(matched);
+}
+// node_modules/es-toolkit/dist/compat/string/words.mjs
+/**
+* Splits `string` into an array of its words.
+*
+* @param str - The string or object that is to be split into words.
+* @param [pattern] - The pattern to match words.
+* @returns Returns the words of `string`.
+*
+* @example
+* const wordsArray1 = words('fred, barney, & pebbles');
+* // => ['fred', 'barney', 'pebbles']
+*/
+function words(str, pattern, guard) {
+	const input = toString(str);
+	if (guard || pattern === void 0) return lodashWords(input);
+	if (typeof pattern === "number") pattern = pattern.toString();
+	const matched = input.match(pattern);
+	return (matched == null ? [] : Array.from(matched)).filter((x) => x !== "");
 }
 // node_modules/es-toolkit/dist/compat/_internal/normalizeForCase.mjs
 function normalizeForCase(str) {
@@ -21793,42 +22189,116 @@ function normalizeForCase(str) {
 	return str.replace(/['\u2019]/g, "");
 }
 // node_modules/es-toolkit/dist/compat/string/camelCase.mjs
+/**
+* Converts a string to camel case.
+*
+* Camel case is the naming convention in which the first word is written in lowercase and
+* each subsequent word begins with a capital letter, concatenated without any separator characters.
+*
+* @param str - The string that is to be changed to camel case.
+* @returns The converted string to camel case.
+*
+* @example
+* const convertedStr1 = camelCase('camelCase') // returns 'camelCase'
+* const convertedStr2 = camelCase('some whitespace') // returns 'someWhitespace'
+* const convertedStr3 = camelCase('hyphen-text') // returns 'hyphenText'
+* const convertedStr4 = camelCase('HTTPRequest') // returns 'httpRequest'
+*/
 function camelCase(str) {
-	return camelCase$1(normalizeForCase(deburr(str)));
-}
-// node_modules/es-toolkit/dist/string/kebabCase.mjs
-function kebabCase$1(str) {
-	return words(str).map((word) => word.toLowerCase()).join("-");
+	const splitWords = words(normalizeForCase(deburr(str)));
+	if (splitWords.length === 0) return "";
+	const [first, ...rest] = splitWords;
+	return `${first.toLowerCase()}${rest.map((word) => capitalize(word)).join("")}`;
 }
 // node_modules/es-toolkit/dist/compat/string/kebabCase.mjs
+/**
+* Converts a string to kebab case.
+*
+* Kebab case is the naming convention in which each word is written in lowercase and separated by a dash (-) character.
+*
+* @param str - The string that is to be changed to kebab case.
+* @returns The converted string to kebab case.
+*
+* @example
+* const convertedStr1 = kebabCase('camelCase') // returns 'camel-case'
+* const convertedStr2 = kebabCase('some whitespace') // returns 'some-whitespace'
+* const convertedStr3 = kebabCase('hyphen-text') // returns 'hyphen-text'
+* const convertedStr4 = kebabCase('HTTPRequest') // returns 'http-request'
+*/
 function kebabCase(str) {
-	return kebabCase$1(normalizeForCase(deburr(str)));
-}
-// node_modules/es-toolkit/dist/string/snakeCase.mjs
-function snakeCase$1(str) {
-	return words(str).map((word) => word.toLowerCase()).join("_");
+	return words(normalizeForCase(deburr(str))).map((word) => word.toLowerCase()).join("-");
 }
 // node_modules/es-toolkit/dist/compat/string/snakeCase.mjs
+/**
+* Converts a string to snake case.
+*
+* Snake case is the naming convention in which each word is written in lowercase and separated by an underscore (_) character.
+*
+* @param str - The string that is to be changed to snake case.
+* @returns The converted string to snake case.
+*
+* @example
+* const convertedStr1 = snakeCase('camelCase') // returns 'camel_case'
+* const convertedStr2 = snakeCase('some whitespace') // returns 'some_whitespace'
+* const convertedStr3 = snakeCase('hyphen-text') // returns 'hyphen_text'
+* const convertedStr4 = snakeCase('HTTPRequest') // returns 'http_request'
+*/
 function snakeCase(str) {
-	return snakeCase$1(normalizeForCase(deburr(str)));
+	return words(normalizeForCase(deburr(str))).map((word) => word.toLowerCase()).join("_");
 }
 // node_modules/es-toolkit/dist/compat/string/startCase.mjs
+/**
+* Converts the first character of each word in a string to uppercase and the remaining characters to lowercase.
+*
+* Start case is the naming convention in which each word is written with an initial capital letter.
+* @param str - The string to convert.
+* @returns The converted string.
+*
+* @example
+* const result1 = startCase('hello world');  // result will be 'Hello World'
+* const result2 = startCase('HELLO WORLD');  // result will be 'HELLO WORLD'
+* const result3 = startCase('hello-world');  // result will be 'Hello World'
+* const result4 = startCase('hello_world');  // result will be 'Hello World'
+*/
 function startCase(str) {
 	const words$1 = words(normalizeForCase(deburr(str)).trim());
 	let result = "";
 	for (let i = 0; i < words$1.length; i++) {
 		const word = words$1[i];
 		if (result) result += " ";
-		if (word === word.toUpperCase()) result += word;
-		else result += word[0].toUpperCase() + word.slice(1).toLowerCase();
+		let firstLength = 1;
+		if (word.codePointAt(0) > 65535) firstLength = 2;
+		result += word.slice(0, firstLength).toUpperCase() + word.slice(firstLength);
 	}
 	return result;
 }
 // node_modules/es-toolkit/dist/string/upperFirst.mjs
+/**
+* Converts the first character of string to upper case.
+*
+* @param str - The string that is to be changed
+* @returns The converted string.
+*
+* @example
+* const convertedStr1 = upperFirst('fred') // returns 'Fred'
+* const convertedStr2 = upperFirst('Fred') // returns 'Fred'
+* const convertedStr3 = upperFirst('FRED') // returns 'FRED'
+*/
 function upperFirst$1(str) {
 	return str.substring(0, 1).toUpperCase() + str.substring(1);
 }
 // node_modules/es-toolkit/dist/compat/string/upperFirst.mjs
+/**
+* Converts the first character of string to upper case.
+*
+* @param str - The string that is to be changed
+* @returns The converted string.
+*
+* @example
+* const convertedStr1 = upperFirst('fred') // returns 'Fred'
+* const convertedStr2 = upperFirst('Fred') // returns 'Fred'
+* const convertedStr3 = upperFirst('FRED') // returns 'FRED'
+*/
 function upperFirst(str) {
 	return upperFirst$1(toString(str));
 }
@@ -21853,7 +22323,7 @@ function toCase(input, target) {
 // node_modules/@commitlint/ensure/lib/case.js
 var case_default = ensureCase;
 function ensureCase(raw = "", target = "lowercase") {
-	const input = String(raw).replace(/`.*?`|".*?"|'.*?'/g, "").trim();
+	const input = String(raw).replace(/`.*?`|".*?"|(?<![\p{L}\p{M}\p{N}])'.*?'(?![\p{L}\p{M}\p{N}])/gu, "").trim();
 	const transformed = toCase(input, target);
 	if (transformed === "" || transformed.match(/^\d/)) return true;
 	return transformed === input;
@@ -21868,7 +22338,8 @@ var enum_default = (value, enums = []) => {
 var max_length_default = (value, max) => typeof value === "string" && value.length <= max;
 // node_modules/@commitlint/ensure/lib/max-line-length.js
 const URL_REGEX = /\bhttps?:\/\/\S+/;
-var max_line_length_default = (value, max) => typeof value === "string" && value.split(/\r?\n/).every((line) => URL_REGEX.test(line) || max_length_default(line, max));
+const TRAILER_EMAIL_REGEX = /^[\w-]+:\s.*<[^<>\s@]+@[^<>\s@]+>\s*$/;
+var max_line_length_default = (value, max) => typeof value === "string" && value.split(/\r?\n/).every((line) => max_length_default(line, max) || URL_REGEX.test(line) || TRAILER_EMAIL_REGEX.test(line));
 // node_modules/@commitlint/ensure/lib/min-length.js
 var min_length_default = (value, min) => typeof value === "string" && value.length >= min;
 // node_modules/@commitlint/ensure/lib/not-empty.js
@@ -21995,6 +22466,18 @@ const footerMinLength = (parsed, _when = void 0, value = 0) => {
 	if (!parsed.footer) return [true];
 	return [min_length_default(parsed.footer, value), `footer must not be shorter than ${value} characters`];
 };
+// node_modules/@commitlint/rules/lib/header-breaking-change.js
+const headerBreakingChange = (parsed, when = "never") => {
+	const { header } = parsed;
+	if (!header) return [true];
+	const negated = when === "never";
+	const hasBreakingChange = /^BREAKING[ -]CHANGE:/.test(header);
+	return [negated ? !hasBreakingChange : hasBreakingChange, message([
+		"header",
+		negated ? "must not" : "must",
+		negated ? "start with BREAKING CHANGE; mark breaking changes with ! after the type or a BREAKING CHANGE footer" : "start with BREAKING CHANGE"
+	])];
+};
 // node_modules/@commitlint/rules/lib/header-case.js
 const negated$3 = (when) => when === "never";
 const headerCase = (parsed, when = "always", value = []) => {
@@ -22101,7 +22584,7 @@ const scopeDelimiterStyle = ({ scope }, when = "always", value = []) => {
 		"\\",
 		","
 	];
-	const scopeRawDelimiters = scope.match(/[^A-Za-z0-9-_]+/g) ?? [];
+	const scopeRawDelimiters = scope.match(/[^\p{L}\p{M}\p{N}_-][^\p{L}\p{N}_-]*/gu) ?? [];
 	const isAllDelimitersAllowed = [...new Set(scopeRawDelimiters.map((delimiter) => {
 		return delimiter.trim() === "," ? "," : delimiter;
 	}))].every((delimiter) => {
@@ -22112,8 +22595,11 @@ const scopeDelimiterStyle = ({ scope }, when = "always", value = []) => {
 };
 // node_modules/@commitlint/rules/lib/scope-empty.js
 const scopeEmpty = (parsed, when = "never") => {
+	const { header, scope, subject, type } = parsed;
 	const negated = when === "always";
-	const notEmpty = not_empty_default(parsed.scope || "");
+	const notEmpty = not_empty_default(scope || "");
+	const headerBeforeSubject = subject && header?.endsWith(subject) ? header.slice(0, -subject.length).trimEnd() : void 0;
+	if (negated && !notEmpty && type != null && (headerBeforeSubject?.endsWith(`${type}():`) || headerBeforeSubject?.endsWith(`${type}()!:`))) return [false, "scope must be empty, remove the empty \"()\""];
 	return [negated ? !notEmpty : notEmpty, message([
 		"scope",
 		negated ? "must" : "may not",
@@ -22121,18 +22607,24 @@ const scopeEmpty = (parsed, when = "never") => {
 	])];
 };
 // node_modules/@commitlint/rules/lib/scope-enum.js
-const scopeEnum = ({ scope }, when = "always", value = []) => {
-	const scopes = Array.isArray(value) ? value : value.scopes;
+const scopeEnum = ({ scope, type }, when = "always", value = []) => {
+	const isObjectBasedConfiguration = !Array.isArray(value);
+	const typeScopes = isObjectBasedConfiguration && type && value.scopesByType && Object.hasOwn(value.scopesByType, type) ? value.scopesByType[type] : void 0;
+	const scopes = typeScopes ?? (isObjectBasedConfiguration ? value.scopes : value);
 	if (!scope || !scopes.length) return [true, ""];
-	const delimiterPatterns = (Array.isArray(value) || !value.delimiters?.length ? [
+	const delimiterPatterns = (isObjectBasedConfiguration && value.delimiters?.length ? value.delimiters : [
 		"/",
 		"\\",
 		","
-	] : value.delimiters).map((delimiter) => {
+	]).map((delimiter) => {
 		return delimiter === "," ? ", ?" : delimiter.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 	});
 	const messageScopes = scope.split(new RegExp(delimiterPatterns.join("|")));
-	const errorMessage = ["scope must", `be one of [${scopes.join(", ")}]`];
+	const errorMessage = [
+		"scope must",
+		`be one of [${scopes.join(", ")}]`,
+		typeScopes ? `for type ${type}` : void 0
+	];
 	const isScopeInEnum = (scope) => enum_default(scope, scopes);
 	let isValid;
 	if (when === "never") {
@@ -22156,10 +22648,11 @@ const scopeMinLength = (parsed, _when = void 0, value = 0) => {
 // node_modules/@commitlint/rules/lib/signed-off-by.js
 const CHERRY_PICK_REGEX = /^\(cherry picked from commit [0-9a-f]{7,64}\)$/i;
 const signedOffBy = (parsed, when = "always", value = "") => {
-	const lines = toLines(parsed.raw).filter((ln) => !ln.startsWith("#") && !CHERRY_PICK_REGEX.test(ln.trim()) && Boolean(ln));
-	const last = lines[lines.length - 1];
+	const lines = toLines(parsed.raw).filter((ln) => !ln.startsWith("#") && !CHERRY_PICK_REGEX.test(ln.trim())).map((ln) => ln.trim() ? ln : "");
+	while (lines.length > 0 && !lines[lines.length - 1]) lines.pop();
+	const trailers = lines.slice(lines.lastIndexOf("") + 1);
 	const negated = when === "never";
-	const hasSignedOffBy = last ? last.startsWith(value) : false;
+	const hasSignedOffBy = trailers.some((ln) => ln.startsWith(value));
 	return [negated ? !hasSignedOffBy : hasSignedOffBy, message([
 		"message",
 		negated ? "must not" : "must",
@@ -22168,8 +22661,9 @@ const signedOffBy = (parsed, when = "always", value = "") => {
 };
 // node_modules/@commitlint/rules/lib/subject-case.js
 /**
-* Since the rule requires first symbol of a subject to be a letter, use
-* Unicode `Cased_Letter` category now to allow non-Latin alphabets as well.
+* Since the rule requires the first non-whitespace symbol of a subject to be
+* a letter, use Unicode `Cased_Letter` category now to allow non-Latin
+* alphabets as well.
 *
 * Do not use `Letter` category directly to avoid capturing `Modifier_Letter`
 * (which just modifiers letters, so we probably shouldn't anyway) and
@@ -22186,7 +22680,7 @@ const startsWithLetterRegex = /^[\p{Ll}\p{Lu}\p{Lt}]/iu;
 const negated$1 = (when) => when === "never";
 const subjectCase = (parsed, when = "always", value = []) => {
 	const { subject } = parsed;
-	if (typeof subject !== "string" || !subject.match(startsWithLetterRegex)) return [true];
+	if (typeof subject !== "string" || !subject.trimStart().match(startsWithLetterRegex)) return [true];
 	const checks = (Array.isArray(value) ? value : [value]).map((check) => {
 		if (typeof check === "string") return {
 			when: "always",
@@ -22247,7 +22741,7 @@ const subjectExclamationMark = (parsed, when = "always") => {
 	const input = parsed.header;
 	if (!input) return [true, ""];
 	const negated = when === "never";
-	const hasExclamationMark = /^(\w*)(?:\((.*)\))?!: (.*)$/.test(input);
+	const hasExclamationMark = /^([\p{L}\p{M}\p{N}_]*)(?:\((.*)\))?!: (.*)$/u.test(input);
 	return [negated ? !hasExclamationMark : hasExclamationMark, message([
 		"subject",
 		negated ? "must not" : "must",
@@ -22256,8 +22750,7 @@ const subjectExclamationMark = (parsed, when = "always") => {
 };
 // node_modules/@commitlint/rules/lib/trailer-exists.js
 const trailerExists = (parsed, when = "always", value = "") => {
-	const trailers = spawnSync("git", ["interpret-trailers", "--parse"], { input: parsed.raw || "" }).stdout;
-	const matches = toLines(trailers.toString()).filter((ln) => ln.startsWith(value)).length;
+	const matches = toLines(spawnSync("git", ["interpret-trailers", "--parse"], { input: parsed.raw || "" }).stdout.toString()).filter((ln) => ln.startsWith(value)).length;
 	const negated = when === "never";
 	const hasTrailer = matches > 0;
 	return [negated ? !hasTrailer : hasTrailer, message([
@@ -22339,6 +22832,7 @@ var lib_default$1 = {
 	"footer-max-length": footerMaxLength,
 	"footer-max-line-length": footerMaxLineLength,
 	"footer-min-length": footerMinLength,
+	"header-breaking-change": headerBreakingChange,
 	"header-case": headerCase,
 	"header-full-stop": headerFullStop,
 	"header-max-length": headerMaxLength,
@@ -22384,13 +22878,6 @@ var RuleConfigQuality;
 	RuleConfigQuality[RuleConfigQuality["User"] = 0] = "User";
 	RuleConfigQuality[RuleConfigQuality["Qualified"] = 1] = "Qualified";
 })(RuleConfigQuality || (RuleConfigQuality = {}));
-// node_modules/@commitlint/lint/lib/commit-message.js
-const buildCommitMessage = ({ header, body, footer }) => {
-	let message = header;
-	message = body ? `${message}\n\n${body}` : message;
-	message = footer ? `${message}\n\n${footer}` : message;
-	return message || "";
-};
 // node_modules/@commitlint/lint/lib/lint.js
 async function lint(message, rawRulesConfig, rawOpts) {
 	const opts = rawOpts ? rawOpts : {
@@ -22456,30 +22943,25 @@ async function lint(message, rawRulesConfig, rawOpts) {
 	const results = (await Promise.all(pendingResults)).filter((result) => result !== null);
 	const errors = results.filter((result) => result.level === RuleConfigSeverity.Error && !result.valid);
 	const warnings = results.filter((result) => result.level === RuleConfigSeverity.Warning && !result.valid);
+	const valid = errors.length === 0;
+	const commentChar = (opts.parserOpts?.parser || opts.parserOpts)?.commentChar;
+	let input = message;
+	if (commentChar) {
+		const scissors = `${commentChar} ------------------------ >8 ------------------------`;
+		const lines = message.split(/(?<=\n)/);
+		const cut = lines.findIndex((line) => line.startsWith(scissors));
+		input = (cut === -1 ? lines : lines.slice(0, cut)).filter((line) => !line.startsWith(commentChar)).join("");
+	}
+	input = input.trimEnd();
 	return {
-		valid: errors.length === 0,
+		valid,
 		errors,
 		warnings,
-		input: buildCommitMessage(parsed)
-	};
-}
-// node_modules/conventional-changelog-conventionalcommits/src/parser.js
-function createParserOpts(config) {
-	return {
-		headerPattern: /^(\w*)(?:\((.*)\))?!?: (.*)$/,
-		breakingHeaderPattern: /^(\w*)(?:\((.*)\))?!: (.*)$/,
-		headerCorrespondence: [
-			"type",
-			"scope",
-			"subject"
-		],
-		noteKeywords: ["BREAKING CHANGE", "BREAKING-CHANGE"],
-		revertPattern: /^(?:Revert|revert:)\s"?([\s\S]+?)"?\s*This reverts commit (\w*)\./i,
-		revertCorrespondence: ["header", "hash"],
-		issuePrefixes: config?.issuePrefixes || ["#"]
+		input
 	};
 }
 // node_modules/conventional-changelog-conventionalcommits/src/constants.js
+const BREAKING_HEADER_PATTERN = /^(\w*)(?:\((.*)\))?!: (.*)$/;
 const DEFAULT_COMMIT_TYPES = Object.freeze([
 	{
 		type: "feat",
@@ -22542,7 +23024,37 @@ const DEFAULT_COMMIT_TYPES = Object.freeze([
 		effect: "hidden"
 	}
 ].map(Object.freeze));
+// node_modules/conventional-changelog-conventionalcommits/src/parser.js
+function createParserOpts(config) {
+	return {
+		headerPattern: /^(\w*)(?:\((.*)\))?!?: (.*)$/,
+		breakingHeaderPattern: BREAKING_HEADER_PATTERN,
+		headerCorrespondence: [
+			"type",
+			"scope",
+			"subject"
+		],
+		noteKeywords: BREAKING_CHANGE_KEYWORDS,
+		revertPattern: /^(?:Revert|revert:)\s"?([\s\S]+?)"?\s*This reverts commit (\w*)\./i,
+		revertCorrespondence: ["header", "hash"],
+		issuePrefixes: config?.issuePrefixes || ["#"]
+	};
+}
 // node_modules/conventional-changelog-conventionalcommits/src/utils.js
+/**
+* Get commit notes with the breaking change declared by `!` in the header.
+* The parser adds that note only if the commit has no notes at all,
+* so a footer of any other keyword hides the breaking change.
+* @param commit
+* @returns Commit notes.
+*/
+function getNotes(commit) {
+	if (commit.notes.some(isBreakingNote) || !BREAKING_HEADER_PATTERN.test(commit.header || "")) return commit.notes;
+	return [{
+		title: BREAKING_CHANGE_KEYWORDS[0],
+		text: commit.subject || ""
+	}, ...commit.notes];
+}
 function hasIntersection(a, b) {
 	if (!a || !b) return false;
 	let listA = a;
@@ -22594,17 +23106,25 @@ function footerPartial() {
 }
 function template(context) {
 	const { headerPartial, preamblePartial, commitPartial, footerPartial, noteGroups, commitGroups } = context;
-	return segments(headerPartial(context), preamblePartial(context), each(noteGroups, (group) => segments(heading(3, words$1("⚠", group.title)), list(group.notes, (note) => words$1(note.commit.scope && bold(`${note.commit.scope}:`), note.text))), newline(2)), each(commitGroups, (group) => segments(group.title && heading(3, group.title), list(group.commits, (commit) => commitPartial(context, commit))), newline(2)), footerPartial(context));
+	return segments(headerPartial(context), preamblePartial(context), each(noteGroups, (group) => segments(heading(3, words$1(this.formatNoteIcon(context, group.title), group.title)), list(group.notes, (note) => words$1(note.commit.scope && bold(`${note.commit.scope}:`), note.text))), newline(2)), each(commitGroups, (group) => segments(group.title && heading(3, group.title), list(group.commits, (commit) => commitPartial(context, commit))), newline(2)), footerPartial(context));
 }
 // node_modules/conventional-changelog-conventionalcommits/src/format.js
 var format_exports = /* @__PURE__ */ __exportAll({
 	formatCommitUrl: () => formatCommitUrl,
 	formatCompareUrl: () => formatCompareUrl,
 	formatIssueUrl: () => formatIssueUrl,
+	formatNoteIcon: () => formatNoteIcon,
+	formatNoteTitle: () => formatNoteTitle,
 	formatUserUrl: () => formatUserUrl
 });
+function formatNoteTitle(context, title) {
+	return noteTitle(title);
+}
+function formatNoteIcon(context, title) {
+	return title === "BREAKING CHANGES" ? "⚠" : "";
+}
 function formatIssueUrl(context, reference) {
-	return url(referenceRepositoryUrl(context, reference), "issues", reference.issue);
+	return url(referenceRepositoryUrl(context, reference), context.issue || "issues", reference.issue);
 }
 function formatCommitUrl(context, commit) {
 	return url(repositoryUrl(context), context.commit || "commit", commit.hash);
@@ -22629,8 +23149,10 @@ function createWriterOpts(config) {
 		...config
 	};
 	const commitGroupOrder = finalConfig.types.map((t) => t.section).filter(Boolean);
+	const formatReferences = createReferencesFormatter(finalConfig);
 	return {
-		template,
+		...createLegacyWriterGuard("conventional-changelog-conventionalcommits"),
+		template: template.bind(finalConfig),
 		headerPartial: headerPartial.bind(finalConfig),
 		preamblePartial: preamblePartial.bind(finalConfig),
 		commitPartial: commitPartial.bind(finalConfig),
@@ -22640,11 +23162,12 @@ function createWriterOpts(config) {
 			const issues = [];
 			const entry = findTypeEntry(finalConfig.types, commit);
 			if (commit.footer && releaseAsRegex.test(commit.footer) || commit.body && releaseAsRegex.test(commit.body)) discard = false;
-			const notes = commit.notes.map((note) => {
+			const notes = getNotes(commit).map((note) => {
 				discard = false;
 				return {
 					...note,
-					title: "BREAKING CHANGES"
+					title: finalConfig.formatNoteTitle(context, note.title),
+					text: formatReferences(note.text, context)
 				};
 			});
 			if (discard && (entry === void 0 || isTypeEffect(entry, "hidden")) || !matchScope(finalConfig, commit)) return;
@@ -22652,24 +23175,7 @@ function createWriterOpts(config) {
 			const scope = commit.scope === "*" || finalConfig.scope ? "" : commit.scope;
 			const shortHash = typeof commit.hash === "string" ? commit.hash.substring(0, COMMIT_HASH_LENGTH) : commit.shortHash;
 			let { subject } = commit;
-			if (typeof subject === "string") {
-				const issueRegEx = `(${finalConfig.issuePrefixes.join("|")})([a-z0-9]+)`;
-				const re = new RegExp(issueRegEx, "g");
-				subject = subject.replace(re, (_, prefix, issue) => {
-					issues.push(prefix + issue);
-					const issueUrl = finalConfig.formatIssueUrl(context, {
-						issue,
-						prefix
-					});
-					return link(`${prefix}${issue}`, issueUrl);
-				});
-				subject = subject.replace(/`[^`]*`|\B@([a-z0-9](?:-?[a-z0-9/]){0,38})/g, (match, user) => {
-					if (!user) return match;
-					if (user.includes("/")) return `@${user}`;
-					const usernameUrl = finalConfig.formatUserUrl(context, user);
-					return link(`@${user}`, usernameUrl);
-				});
-			}
+			if (typeof subject === "string") subject = formatReferences(subject, context, issues);
 			const references = commit.references.filter((reference) => !issues.includes(reference.prefix + reference.issue));
 			return {
 				notes,
@@ -22699,8 +23205,9 @@ function createWhatBump(config = {}) {
 		commits.forEach((commit) => {
 			if (!matchScope(config, commit)) return;
 			const entry = findTypeEntry(types, commit);
-			if (commit.notes.length > 0) {
-				breakings += commit.notes.length;
+			const breakingNotes = getNotes(commit).filter(isBreakingNote);
+			if (breakingNotes.length > 0) {
+				breakings += breakingNotes.length;
 				level = 0;
 			} else if (entry && isTypeEffect(entry, "bump")) {
 				if (level === null) level = 2;
@@ -22746,6 +23253,7 @@ var lib_default = {
 			"always",
 			100
 		],
+		"header-breaking-change": [RuleConfigSeverity.Error, "never"],
 		"header-max-length": [
 			RuleConfigSeverity.Error,
 			"always",
